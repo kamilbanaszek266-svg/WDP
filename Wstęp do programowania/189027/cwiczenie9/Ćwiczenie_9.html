@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ćwiczenie 9 — Listy</title>
+<style>
+:root { color-scheme: light; --ink:#202831; --navy:#173c61; --muted:#506176; --line:#cdd8e3; --soft:#f2f6f9; }
+* { box-sizing:border-box; }
+body { font-family:"DejaVu Sans",Arial,sans-serif; font-size:16px; line-height:1.55; margin:0; background:#f5f7f9; color:var(--ink); }
+main { max-width:920px; margin:28px auto; padding:44px 54px; background:#fff; border:1px solid var(--line); border-radius:5px; }
+h1,h2,h3,h4 { color:var(--navy); line-height:1.24; margin:0; }
+h1 { font-size:30px; letter-spacing:-.6px; margin:5px 0 12px; }
+h2 { font-size:23px; border-bottom:1px solid #9eb5ca; padding-bottom:7px; margin:25px 0 18px; }
+h3 { font-size:18px; margin:0 0 12px; }
+h4 { font-size:16px; margin:18px 0 8px; }
+p { margin:8px 0 14px; }
+small,.small { font-size:.91em; color:var(--muted); }
+.kicker { font-size:12px; letter-spacing:.07em; font-weight:700; text-transform:uppercase; color:var(--muted); }
+.subtitle { color:var(--muted); margin:0 0 18px; }
+section.page + section.page { border-top:1px solid var(--line); margin-top:30px; padding-top:26px; }
+.callout { background:var(--soft); border-left:3px solid #527798; padding:13px 17px; margin:16px 0 20px; }
+.callout h3 { margin-bottom:5px; }
+ul,ol { margin:5px 0 12px; padding-left:25px; }
+li { margin:4px 0; padding-left:2px; }
+code { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:.89em; color:#173c61; background:#eff3f6; padding:1px 3px; border-radius:2px; }
+pre { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:.89em; line-height:1.42; background:#f5f7f9; color:#233e58; padding:12px 15px; margin:9px 0 11px; border:1px solid #d8e1e8; border-radius:3px; white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4; }
+pre.output { background:#fbfcfd; border-style:dashed; color:#465767; }
+.example { display:block; color:#34475a; font-size:.93em; background:#f3f6f9; border-left:3px solid #9eb5ca; padding:8px 12px; margin:9px 0 12px; }
+.tip { display:block; color:var(--muted); font-size:.93em; margin:8px 0 12px; }
+.task { margin:18px 0 23px; padding-bottom:13px; border-bottom:1px solid var(--line); break-inside:avoid; }
+.task p { margin:6px 0 9px; }
+.task h3 { margin-bottom:8px; }
+.subtasks { list-style-type:lower-alpha; }
+.subtasks li { margin:8px 0 10px; }
+.formula { font-family:"DejaVu Serif",Georgia,serif; font-size:1.04em; line-height:1.8; margin:7px 0; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.source { font-size:.88em; color:var(--muted); margin:0 0 14px; }
+@page { size:A4; margin:17mm 18mm 17mm; @top-left { content:"Wstęp do programowania / Ćwiczenie 9"; font-family:"DejaVu Sans"; font-size:8pt; color:#506176; } @bottom-right { content:counter(page) " / " counter(pages); font-family:"DejaVu Sans"; font-size:8pt; color:#506176; } }
+@media print {
+ body { font-size:10.4pt; line-height:1.43; background:white; }
+ main { max-width:none; margin:0; padding:0; border:0; border-radius:0; }
+ h1 { font-size:22pt; margin:0 0 8pt; } h2 { font-size:16pt; margin:14pt 0 10pt; padding-bottom:5pt; } h3 { font-size:12pt; margin:0 0 6pt; } h4 { font-size:10.8pt; margin:10pt 0 5pt; }
+ p { margin:4pt 0 7pt; }
+ section.page + section.page { border:0; margin:0; padding:0; }
+ pre { font-size:8.7pt; line-height:1.29; margin:5pt 0 7pt; padding:6pt 9pt; border-radius:0; break-inside:avoid; }
+ pre.output { font-size:8.4pt; }
+ .callout { padding:8pt 10pt; margin:8pt 0 10pt; }
+ .task { margin:8pt 0 11pt; padding-bottom:6pt; }
+ .task p { margin:3pt 0 5pt; }
+ ul,ol { margin:3pt 0 6pt; padding-left:18pt; }
+ li { margin:2pt 0; }
+ .subtasks li { margin:4pt 0 5pt; break-inside:avoid; }
+ .example { margin:5pt 0 6pt; padding:5pt 8pt; }
+ .tip { margin:4pt 0 6pt; }
+ .group-start { break-before:page; }
+#zadania { break-before:page; }
+ h2,h3,h4 { break-after:avoid; }
+ .source { font-size:8.5pt; }
+ #zadania > h2 { margin:0 0 6pt; }
+ #zadania > .subtitle { display:none; }
+ #zadania > h3 { margin:0 0 6pt; }
+ .task { margin:6pt 0 8pt; padding-bottom:4pt; }
+ .task h3 { margin-bottom:4pt; }
+ .task p { margin:2pt 0 4pt; }
+ .subtasks li { margin:3pt 0 4pt; }
+}
+@media screen and (max-width:650px) {
+ main { padding:22px 18px; margin:0; border:0; border-radius:0; }
+ h1 { font-size:25px; } h2 { font-size:21px; }
+ .two-col { grid-template-columns:1fr; }
+ pre { padding:11px; font-size:.82em; }
+}
+</style>
+<style id="dracula-theme">pre { line-height: 125%; }
+td.linenos .normal { color: #f1fa8c; background-color: #44475a; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #f1fa8c; background-color: #44475a; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #50fa7b; background-color: #6272a4; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #50fa7b; background-color: #6272a4; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #44475a }
+.highlight { background: #282a36; color: #F8F8F2 }
+.highlight .c { color: #6272A4 } /* Comment */
+.highlight .err { color: #F8F8F2 } /* Error */
+.highlight .g { color: #F8F8F2 } /* Generic */
+.highlight .k { color: #FF79C6 } /* Keyword */
+.highlight .l { color: #F8F8F2 } /* Literal */
+.highlight .n { color: #F8F8F2 } /* Name */
+.highlight .o { color: #FF79C6 } /* Operator */
+.highlight .x { color: #F8F8F2 } /* Other */
+.highlight .p { color: #F8F8F2 } /* Punctuation */
+.highlight .ch { color: #6272A4 } /* Comment.Hashbang */
+.highlight .cm { color: #6272A4 } /* Comment.Multiline */
+.highlight .cp { color: #FF79C6 } /* Comment.Preproc */
+.highlight .cpf { color: #6272A4 } /* Comment.PreprocFile */
+.highlight .c1 { color: #6272A4 } /* Comment.Single */
+.highlight .cs { color: #6272A4 } /* Comment.Special */
+.highlight .gd { color: #8B080B } /* Generic.Deleted */
+.highlight .ge { color: #F8F8F2; text-decoration: underline } /* Generic.Emph */
+.highlight .ges { color: #F8F8F2; text-decoration: underline } /* Generic.EmphStrong */
+.highlight .gr { color: #F8F8F2 } /* Generic.Error */
+.highlight .gh { color: #F8F8F2; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #F8F8F2; font-weight: bold } /* Generic.Inserted */
+.highlight .go { color: #44475A } /* Generic.Output */
+.highlight .gp { color: #F8F8F2 } /* Generic.Prompt */
+.highlight .gs { color: #F8F8F2 } /* Generic.Strong */
+.highlight .gu { color: #F8F8F2; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #F8F8F2 } /* Generic.Traceback */
+.highlight .kc { color: #FF79C6 } /* Keyword.Constant */
+.highlight .kd { color: #8BE9FD; font-style: italic } /* Keyword.Declaration */
+.highlight .kn { color: #FF79C6 } /* Keyword.Namespace */
+.highlight .kp { color: #FF79C6 } /* Keyword.Pseudo */
+.highlight .kr { color: #FF79C6 } /* Keyword.Reserved */
+.highlight .kt { color: #8BE9FD } /* Keyword.Type */
+.highlight .ld { color: #F8F8F2 } /* Literal.Date */
+.highlight .m { color: #FFB86C } /* Literal.Number */
+.highlight .s { color: #BD93F9 } /* Literal.String */
+.highlight .na { color: #50FA7B } /* Name.Attribute */
+.highlight .nb { color: #8BE9FD; font-style: italic } /* Name.Builtin */
+.highlight .nc { color: #50FA7B } /* Name.Class */
+.highlight .no { color: #F8F8F2 } /* Name.Constant */
+.highlight .nd { color: #F8F8F2 } /* Name.Decorator */
+.highlight .ni { color: #F8F8F2 } /* Name.Entity */
+.highlight .ne { color: #F8F8F2 } /* Name.Exception */
+.highlight .nf { color: #50FA7B } /* Name.Function */
+.highlight .nl { color: #8BE9FD; font-style: italic } /* Name.Label */
+.highlight .nn { color: #F8F8F2 } /* Name.Namespace */
+.highlight .nx { color: #F8F8F2 } /* Name.Other */
+.highlight .py { color: #F8F8F2 } /* Name.Property */
+.highlight .nt { color: #FF79C6 } /* Name.Tag */
+.highlight .nv { color: #8BE9FD; font-style: italic } /* Name.Variable */
+.highlight .ow { color: #FF79C6 } /* Operator.Word */
+.highlight .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.highlight .w { color: #F8F8F2 } /* Text.Whitespace */
+.highlight .mb { color: #FFB86C } /* Literal.Number.Bin */
+.highlight .mf { color: #FFB86C } /* Literal.Number.Float */
+.highlight .mh { color: #FFB86C } /* Literal.Number.Hex */
+.highlight .mi { color: #FFB86C } /* Literal.Number.Integer */
+.highlight .mo { color: #FFB86C } /* Literal.Number.Oct */
+.highlight .sa { color: #BD93F9 } /* Literal.String.Affix */
+.highlight .sb { color: #BD93F9 } /* Literal.String.Backtick */
+.highlight .sc { color: #BD93F9 } /* Literal.String.Char */
+.highlight .dl { color: #BD93F9 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BD93F9 } /* Literal.String.Doc */
+.highlight .s2 { color: #BD93F9 } /* Literal.String.Double */
+.highlight .se { color: #BD93F9 } /* Literal.String.Escape */
+.highlight .sh { color: #BD93F9 } /* Literal.String.Heredoc */
+.highlight .si { color: #BD93F9 } /* Literal.String.Interpol */
+.highlight .sx { color: #BD93F9 } /* Literal.String.Other */
+.highlight .sr { color: #BD93F9 } /* Literal.String.Regex */
+.highlight .s1 { color: #BD93F9 } /* Literal.String.Single */
+.highlight .ss { color: #BD93F9 } /* Literal.String.Symbol */
+.highlight .bp { color: #F8F8F2; font-style: italic } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #50FA7B } /* Name.Function.Magic */
+.highlight .vc { color: #8BE9FD; font-style: italic } /* Name.Variable.Class */
+.highlight .vg { color: #8BE9FD; font-style: italic } /* Name.Variable.Global */
+.highlight .vi { color: #8BE9FD; font-style: italic } /* Name.Variable.Instance */
+.highlight .vm { color: #8BE9FD; font-style: italic } /* Name.Variable.Magic */
+.highlight .il { color: #FFB86C } /* Literal.Number.Integer.Long */
+/* Dracula-inspired code theme (PyCharm) */
+.highlight {
+  background: #282a36 !important;
+  color: #f8f8f2 !important;
+  border: 1px solid #44475a !important;
+  border-radius: 6px !important;
+  padding: 13px 16px !important;
+  margin: 10px 0 12px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12);
+  text-indent: 0 !important;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.highlight code {
+  display: block;
+  background: transparent !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+pre.output {
+  background: #21222c !important;
+  color: #f8f8f2 !important;
+  border: 1px dashed #6272a4 !important;
+  border-radius: 6px !important;
+  padding: 10px 15px !important;
+}
+code {
+  background: #44475a !important;
+  color: #f8f8f2 !important;
+  border-radius: 4px !important;
+  padding: 1px 4px !important;
+}
+.highlight code { padding: 0 !important; }
+a { color: #bd93f9; }
+.sentence-lines { line-height: 1.75; }
+.joint-plan { margin-top: 16px; }
+@media print {
+  #zadania, .group-start {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  #zbiory {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  article.task {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  article.task h3 { break-after: avoid; page-break-after: avoid; }
+  .subtasks li { break-inside: avoid; page-break-inside: avoid; }
+  .callout, .joint-plan { break-inside: avoid; page-break-inside: avoid; }
+  .highlight, pre.output {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+<style id="dracula-light-code-theme">
+/* Jasny motyw składni inspirowany Dracula: białe tło i wyraźne kolory Pythona. */
+pre.highlight {
+  background: #ffffff !important;
+  color: #282a36 !important;
+  border: 1px solid #d9dce5 !important;
+  border-left: 3px solid #bd93f9 !important;
+  border-radius: 5px !important;
+  padding: 12px 15px !important;
+  margin: 10px 0 12px !important;
+  box-shadow: 0 1px 2px rgba(40,42,54,.06) !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+pre.highlight code {
+  display: block;
+  background: transparent !important;
+  color: #282a36 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+/* Domyślny tekst, zmienne, nawiasy i interpunkcja. */
+.highlight, .highlight .n, .highlight .nx, .highlight .w,
+.highlight .p, .highlight .pm, .highlight .x,
+.highlight .g, .highlight .l, .highlight .no,
+.highlight .nd, .highlight .ni, .highlight .ne,
+.highlight .nn, .highlight .py, .highlight .gp,
+.highlight .ld, .highlight .err {
+  color: #282a36 !important;
+}
+/* Słowa kluczowe i operatory. */
+.highlight .k, .highlight .kc, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .ow,
+.highlight .o, .highlight .cp, .highlight .nt {
+  color: #a626a4 !important;
+  font-weight: 600;
+}
+.highlight .kd, .highlight .kt {
+  color: #8b3fbf !important;
+  font-weight: 600;
+}
+/* Napisy. */
+.highlight .s, .highlight .sa, .highlight .sb,
+.highlight .sc, .highlight .dl, .highlight .sd,
+.highlight .s2, .highlight .se, .highlight .sh,
+.highlight .si, .highlight .sx, .highlight .sr,
+.highlight .s1, .highlight .ss, .highlight .cpf {
+  color: #16803c !important;
+}
+/* Liczby. */
+.highlight .m, .highlight .mb, .highlight .mf,
+.highlight .mh, .highlight .mi, .highlight .mo,
+.highlight .il {
+  color: #b35c00 !important;
+}
+/* Funkcje, klasy i funkcje wbudowane. */
+.highlight .nf, .highlight .fm, .highlight .nc {
+  color: #6f42c1 !important;
+  font-weight: 600;
+}
+.highlight .nb, .highlight .bp {
+  color: #087e8b !important;
+  font-weight: 600;
+}
+/* Komentarze. */
+.highlight .c, .highlight .ch, .highlight .cm,
+.highlight .c1, .highlight .cs {
+  color: #737987 !important;
+  font-style: italic;
+}
+/* Zmienne specjalne i nazwy atrybutów. */
+.highlight .nv, .highlight .vc, .highlight .vg,
+.highlight .vi, .highlight .vm, .highlight .na,
+.highlight .nl {
+  color: #005cc5 !important;
+}
+.highlight .hll { background: #f3efff !important; }
+.highlight .err { text-decoration: underline wavy #d73a49; }
+pre.output {
+  background: #fbfbfd !important;
+  color: #454a58 !important;
+  border: 1px dashed #c9cdd7 !important;
+  border-radius: 4px !important;
+  padding: 10px 14px !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+/* Kod w tekście pozostaje czytelny, ale nie ma ciemnych plakietek. */
+code {
+  background: #f3f0fa !important;
+  color: #6f42c1 !important;
+  border: 1px solid #e5def3;
+  border-radius: 3px !important;
+  padding: 1px 4px !important;
+}
+pre.highlight code { border: 0 !important; }
+a { color: #6f42c1; }
+@media print {
+  pre.highlight, pre.output {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+<style id="description-justification">
+/* Justowanie opisów z zachowaniem wyrównania krótkich elementów pomocniczych. */
+p:not(.subtitle):not(.tip) { text-align: justify; text-justify: inter-word; }
+.subtasks li { text-align: justify; text-justify: inter-word; }
+</style>
+</head>
+<body>
+<main>
+<section class="page" id="wprowadzenie">
+<div class="kicker">Wstęp do programowania</div>
+<h1>Ćwiczenie 9</h1>
+<p class="subtitle">Listy, indeksowanie, modyfikowanie i iterowanie</p>
+<h2>Listy</h2>
+<p class="sentence-lines sentence-lines sentence-lines">Istnieje w Pythonie pewna liczba złożonych typów danych, używanych do grupowania innych wartości.<br/>Najbardziej użytecznym typem jest <strong>lista</strong>, którą można zapisać w postaci wielu elementów poprzedzielanych przecinkami, umieszczonych w nawiasach kwadratowych.<br/>Elementy listy <strong>nie muszą</strong> być tego samego typu.</p>
+<p><strong>Przykłady list:</strong></p>
+<pre class="highlight highlight highlight"><code><span class="n">lista1</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># zadeklarowanie pustej listy</span>
+<span class="n">lista2</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="c1"># zdefiniowanie trzyelementowej listy i przypisanie jej do zmiennej 'lista2'</span>
+<span class="n">lista3</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'jabłko'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"pomarańcza"</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Lista1: </span><span class="si">{</span><span class="n">lista1</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Lista2: </span><span class="si">{</span><span class="n">lista2</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Lista3: </span><span class="si">{</span><span class="n">lista3</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre>
+<pre class="output">Lista1: []
+Lista2: [3, 4, 2]
+Lista3: ['jabłko', 3, (3, 3), 'pomarańcza', 5.4]</pre>
+<h2>Indeksowanie list</h2>
+<p>Każdy element listy posiada konkretny numer indeksu, do którego możemy się odwołać. Indeksy list rozpoczynają się od wartości <code>0</code>:</p>
+<pre class="highlight highlight highlight"><code><span class="n">nowa_lista</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'jabłko'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="s2">"pomarańcza"</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">]</span>
+<span class="n">pierwszy_element</span> <span class="o">=</span> <span class="n">nowa_lista</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">drugi_element</span> <span class="o">=</span> <span class="n">nowa_lista</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Pierwszy element (indeks 0): </span><span class="si">{</span><span class="n">pierwszy_element</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Drugi element (indeks 1): </span><span class="si">{</span><span class="n">drugi_element</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre>
+<pre class="output">Pierwszy element (indeks 0): jabłko
+Drugi element (indeks 1): 3</pre>
+<pre class="highlight highlight highlight"><code><span class="n">dl_listy</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nowa_lista</span><span class="p">)</span>
+<span class="n">ostatni_element</span> <span class="o">=</span> <span class="n">nowa_lista</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Długość listy: </span><span class="si">{</span><span class="n">dl_listy</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ostatni element (indeks 4): </span><span class="si">{</span><span class="n">ostatni_element</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre>
+<pre class="output">Długość listy: 5
+Ostatni element (indeks 4): 5.4</pre>
+<p>Szczególnie uważać należy na wyjście poza zakres listy. Odwołanie do indeksu znajdującego się poza zakresem listy skutkuje wyświetleniem następującego błędu:</p>
+<pre class="highlight highlight highlight"><code><span class="n">nowa_lista</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</code></pre>
+<pre class="output">IndexError: list index out of range</pre>
+<p>Przy użyciu znaku <code>-</code> przed numerem indeksu możemy odwoływać się do elementów od końca listy:</p>
+<pre class="highlight highlight highlight"><code><span class="nb">print</span><span class="p">(</span><span class="n">lista3</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lista3</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+</code></pre>
+<pre class="output">5.4
+5.4</pre>
+<pre class="highlight highlight highlight"><code><span class="nb">print</span><span class="p">(</span><span class="n">lista3</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lista3</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+</code></pre>
+<pre class="output">pomarańcza
+pomarańcza</pre>
+<h2>Przykłady operacji na listach</h2>
+<h3>1. Modyfikowanie list</h3>
+<h4>Wycinanie (slicing)</h4>
+<pre class="highlight highlight highlight"><code><span class="n">exmpl_lista</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exmpl_lista</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span> <span class="c1"># Fragment listy obejmujący elementy od drugiego do trzeciego</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exmpl_lista</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="c1"># Fragment listy pomijający pierwszy element (od drugiego do ostatniego)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exmpl_lista</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span> <span class="c1"># Fragment listy obejmujący elementy od pierwszego do trzeciego</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exmpl_lista</span><span class="p">[:])</span> <span class="c1"># Wyświetlanie wszystkich elementów listy</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exmpl_lista</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="c1"># Wyświetlanie wszystkich elementów listy w odwróconej kolejności</span>
+</code></pre>
+<pre class="output">[1, 2]
+[1, 2, 3, 4]
+[0, 1, 2]
+[0, 1, 2, 3, 4]
+[4, 3, 2, 1, 0]</pre>
+<h4>Łączenie list</h4>
+<pre class="highlight highlight highlight"><code><span class="n">nowa_lista</span> <span class="o">=</span> <span class="n">exmpl_lista</span> <span class="o">+</span> <span class="n">lista3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">nowa_lista</span><span class="p">)</span>
+</code></pre>
+<pre class="output">[0, 1, 2, 3, 4, 'jabłko', 3, (3, 3), 'pomarańcza', 5.4]</pre>
+<h4>Dodawanie elementu do listy</h4>
+<pre class="highlight highlight highlight"><code><span class="n">exmpl_lista</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="c1"># Funkcja .append() zawsze dodaje element na koniec listy.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">exmpl_lista</span><span class="p">)</span>
+</code></pre>
+<pre class="output">[0, 1, 2, 3, 4, 5]</pre>
+<p>W odróżnieniu od łączenia list za pomocą znaku <code>+</code>, funkcja <code>.append()</code> zmienia zawartość samej listy, eliminując potrzebę przypisywania wartości do nowej zmiennej.</p>
+<h4>Usunięcie elementu z listy</h4>
+<p><code>pop()</code> — usuwa i zwraca element z listy na podstawie jego indeksu.</p>
+<pre class="highlight highlight highlight"><code><span class="n">lista</span> <span class="o">=</span> <span class="p">[</span><span class="mi">34</span><span class="p">,</span> <span class="s1">'owoc'</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'20'</span><span class="p">]</span>
+<span class="n">lista</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># Funkcja pop() jako parametr przyjmuje numer indeksu</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lista</span><span class="p">)</span>
+</code></pre>
+<pre class="output">[34, 'owoc', 4.3, '20']</pre>
+<p><code>remove()</code> — usuwa pierwsze wystąpienie wartości bez jej zwracania.</p>
+<pre class="highlight highlight highlight"><code><span class="n">lista</span> <span class="o">=</span> <span class="p">[</span><span class="mi">34</span><span class="p">,</span> <span class="s1">'owoc'</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'34'</span><span class="p">]</span>
+<span class="n">lista</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">34</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lista</span><span class="p">)</span>
+</code></pre>
+<pre class="output">['owoc', 4.3, 10, '34']</pre>
+<h4>Usunięcie wszystkich elementów z listy</h4>
+<pre class="highlight highlight highlight"><code><span class="n">lista</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lista</span><span class="p">)</span>
+</code></pre>
+<pre class="output">[]</pre>
+<h3>2. Iterowanie po listach</h3>
+<h4><code>for i in range()</code></h4>
+<pre class="highlight highlight highlight"><code><span class="k">for</span> <span class="n">licznik</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">():</span>
+    <span class="n">instrukcje</span>
+<span class="p">[</span><span class="k">else</span><span class="p">:</span>
+    <span class="n">inne_instrukcje</span><span class="p">]</span>
+</code></pre>
+<pre class="highlight highlight highlight"><code><span class="n">lista</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="n">dl_listy</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lista</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dl_listy</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">lista</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+</code></pre>
+<pre class="output">3 4 2 1 6</pre>
+<h4><code>for i in lista</code></h4>
+<pre class="highlight highlight highlight"><code><span class="k">for</span> <span class="n">licznik</span> <span class="ow">in</span> <span class="n">lista</span><span class="p">:</span>
+    <span class="n">instrukcje</span>
+<span class="p">[</span><span class="k">else</span><span class="p">:</span>
+    <span class="n">inne_instrukcje</span><span class="p">]</span>
+</code></pre>
+<pre class="highlight highlight highlight"><code><span class="n">lista</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">lista</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span> <span class="c1"># proszę porównać z printem w pętli z użytym wyrażeniem range()</span>
+</code></pre>
+<pre class="output">3 4 2 1 6</pre>
+<h4><code>while</code></h4>
+<pre class="highlight highlight highlight"><code><span class="k">while</span> <span class="n">warunek</span><span class="p">:</span>
+    <span class="n">instrukcje</span>
+<span class="p">[</span><span class="k">else</span><span class="p">:</span>
+    <span class="n">inne_instrukcje</span><span class="p">]</span>
+</code></pre>
+<pre class="highlight highlight highlight"><code><span class="n">lista</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lista</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">lista</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre>
+<pre class="output">3 4 2 1 6</pre>
+</section>
+<section class="page" id="zadania">
+<h2>ZADANIA</h2>
+<p class="subtitle">Zadania z programowania w języku Python — listy</p>
+<h3>Listy</h3>
+<article class="task">
+<h3>1. Wypełnianie listy</h3>
+<p>Zakładając, iż dana jest lista <code>lista = []</code>, napisz jedną lub dwie instrukcje iteracyjne <code>for</code> wypełniające listę następującymi liczbami:</p>
+<ol class="subtasks">
+<li><code>1 2 3 4 5 6 7 8 9 10</code></li>
+<li><code>0 2 4 6 8 10 12 14 16 18 20</code></li>
+<li><code>1 4 9 16 25 36 49 64 81 100</code></li>
+<li><code>0 0 0 0 0 0 0 0 0 0</code></li>
+<li><code>0 1 0 1 0 1 0 1 0 1</code></li>
+<li><code>0 1 2 3 4 0 1 2 3 4</code></li>
+</ol>
+</article>
+<article class="task">
+<h3>2. Wypełnianie listy za pomocą <code>while</code></h3>
+<p>Zrób poprzednie zadanie, używając instrukcji iteracyjnej <code>while</code>.</p>
+</article>
+<article class="task">
+<h3>3. Liczba elementów ujemnych</h3>
+<p>Napisz funkcję <code>ile_ujemnych</code>, która zwraca jako swój wynik liczbę ujemnych elementów listy podanej jako jedyny argument tej funkcji. Przetestuj tę funkcję w funkcji <code>main</code>.</p>
+</article>
+<article class="task">
+<h3>4. Iloczyn elementów listy</h3>
+<p>Napisz funkcję <code>iloczyn</code>, która zwraca jako swój wynik iloczyn liczb będących elementami listy podanej jako jedyny argument tej funkcji. Przetestuj tę funkcję w funkcji <code>main</code>.</p>
+</article>
+<article class="task">
+<h3>5. Minimum i maksimum</h3>
+<p>Napisz funkcję <code>minmax</code>, która zwraca jako swój wynik krotkę dwóch liczb, z których pierwsza to minimum, a druga to maksimum z listy podanej jako jedyny argument tej funkcji. Przykładowo, dla listy <code>a = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]</code> funkcja <code>minmax</code> powinna zwrócić krotkę <code>(28, 31)</code>. Przetestuj tę funkcję w funkcji <code>main</code>.</p>
+</article>
+<article class="task">
+<h3>6. Suma przemienna elementów listy</h3>
+<p>Napisz funkcję obliczającą sumę przemienną wszystkich elementów na liście. Dla listy <code>[1, 4, 16, 9, 7, 4, 9, 11]</code> funkcja powinna obliczyć:</p>
+<p class="formula">1 − 4 + 16 − 9 + 7 − 4 + 9 − 11 = 5</p>
+<p>Przetestuj tę funkcję w funkcji <code>main</code>.</p>
+</article>
+<article class="task">
+<h3>7. Lista dziesięciu różnych liczb</h3>
+<p>Napisz program, który wczytuje kolejną liczbę i dodaje ją do listy, o ile nie występuje ona jeszcze na liście. Gdy lista zawiera dziesięć różnych liczb, program wyświetla jej zawartość i kończy pracę.</p>
+</article>
+<article class="task">
+<h3>8. Sito Eratostenesa</h3>
+<p>Sito Eratostenesa to starożytny algorytm służący do wyznaczania liczb pierwszych. Polega na stopniowym usuwaniu wielokrotności kolejnych liczb, które nie są liczbami pierwszymi.</p>
+<p>Napisz program, który wczytuje od użytkownika liczbę całkowitą <code>n</code> (przyjmij, że <code>2 &lt;= n &lt;= 10000</code>) i realizuje sito Eratostenesa. Program dodaje wszystkie liczby od 2 do <code>n</code> do początkowo pustej listy, po czym, używając pętli <code>for</code>, usuwa wielokrotności 2 (ale nie 2), wielokrotności 3 (ale nie 3) i tak dalej, aż do wielokrotności 100. Następnie program wypisuje liczby pozostałe na liście.</p>
+</article>
+<article class="task">
+<h3>9. Operacje na liście</h3>
+<p>Dla każdego z poniższych punktów napisz funkcję, która wykonuje odpowiednie zadanie dla listy liczb całkowitych będącej jej argumentem. Przetestuj każdą funkcję w funkcji <code>main</code>.</p>
+<ol class="subtasks">
+<li>Zamienia miejscami pierwszy i ostatni element w liście.</li>
+<li>Przesuwa wszystkie elementy o jedną pozycję w prawo, a ostatni element przenosi na początek listy. Przykładowo, lista <code>[1, 4, 9, 16, 25]</code> ma być przekształcona w listę <code>[25, 1, 4, 9, 16]</code>.</li>
+<li>Zastępuje wszystkie parzyste elementy listy liczbą <code>0</code>.</li>
+<li>Zastępuje każdy element listy, z wyjątkiem pierwszego i ostatniego, przez większą z dwóch sąsiednich wartości. Każdą nową wartość wyznacz na podstawie listy sprzed modyfikacji.</li>
+<li>Usuwa element środkowy, jeśli długość listy jest nieparzysta, lub dwa środkowe elementy, jeśli długość jest parzysta.</li>
+<li>Przenosi wszystkie parzyste elementy listy na jej początek, z zachowaniem kolejności elementów.</li>
+<li>Zwraca drugi największy element różny od maksimum na liście.</li>
+<li>Zwraca <code>True</code>, jeśli lista jest posortowana w porządku niemalejącym (równe elementy są dozwolone). W przeciwnym przypadku zwraca <code>False</code>.</li>
+<li>Zwraca <code>True</code>, jeśli lista zawiera jakiekolwiek dwie sąsiadujące równe elementy. W przeciwnym przypadku zwraca <code>False</code>.</li>
+<li>Zwraca <code>True</code>, jeśli lista zawiera jakiekolwiek dwa równe elementy (które nie muszą znajdować się obok siebie). W przeciwnym przypadku zwraca <code>False</code>.</li>
+</ol>
+<p class="tip">Doprecyzowanie: w podpunkcie (g) „drugi co do wielkości” oznacza drugą największą wartość różną od maksimum.</p>
+</article>
+<article class="task">
+<h3>10. Porównywanie list</h3>
+<p>Napisz funkcję <code>equals(a, b)</code>, która sprawdza, czy dwie listy są identyczne, to znaczy mają tyle samo takich samych elementów (i w tej samej kolejności). Przetestuj tę funkcję w funkcji <code>main</code>.</p>
+</article>
+</section>
+</main>
+</body>
+</html>

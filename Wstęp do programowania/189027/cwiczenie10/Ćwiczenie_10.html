@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ćwiczenie 10 — Napisy i zbiory</title>
+<style>
+:root { color-scheme: light; --ink:#202831; --navy:#173c61; --muted:#506176; --line:#cdd8e3; --soft:#f2f6f9; }
+* { box-sizing:border-box; }
+body { font-family:"DejaVu Sans",Arial,sans-serif; font-size:16px; line-height:1.55; margin:0; background:#f5f7f9; color:var(--ink); }
+main { max-width:920px; margin:28px auto; padding:44px 54px; background:#fff; border:1px solid var(--line); border-radius:5px; }
+h1,h2,h3,h4 { color:var(--navy); line-height:1.24; margin:0; }
+h1 { font-size:30px; letter-spacing:-.6px; margin:5px 0 12px; }
+h2 { font-size:23px; border-bottom:1px solid #9eb5ca; padding-bottom:7px; margin:25px 0 18px; }
+h3 { font-size:18px; margin:0 0 12px; }
+h4 { font-size:16px; margin:18px 0 8px; }
+p { margin:8px 0 14px; }
+small,.small { font-size:.91em; color:var(--muted); }
+.kicker { font-size:12px; letter-spacing:.07em; font-weight:700; text-transform:uppercase; color:var(--muted); }
+.subtitle { color:var(--muted); margin:0 0 18px; }
+section.page + section.page { border-top:1px solid var(--line); margin-top:30px; padding-top:26px; }
+.callout { background:var(--soft); border-left:3px solid #527798; padding:13px 17px; margin:16px 0 20px; }
+.callout h3 { margin-bottom:5px; }
+ul,ol { margin:5px 0 12px; padding-left:25px; }
+li { margin:4px 0; padding-left:2px; }
+code { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:.89em; color:#173c61; background:#eff3f6; padding:1px 3px; border-radius:2px; }
+pre { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:.89em; line-height:1.42; background:#f5f7f9; color:#233e58; padding:12px 15px; margin:9px 0 11px; border:1px solid #d8e1e8; border-radius:3px; white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4; }
+pre.output { background:#fbfcfd; border-style:dashed; color:#465767; }
+.example { display:block; color:#34475a; font-size:.93em; background:#f3f6f9; border-left:3px solid #9eb5ca; padding:8px 12px; margin:9px 0 12px; }
+.tip { display:block; color:var(--muted); font-size:.93em; margin:8px 0 12px; }
+.task { margin:18px 0 23px; padding-bottom:13px; border-bottom:1px solid var(--line); break-inside:avoid; }
+.task p { margin:6px 0 9px; }
+.task h3 { margin-bottom:8px; }
+.subtasks { list-style-type:lower-alpha; }
+.subtasks li { margin:8px 0 10px; }
+.formula { font-family:"DejaVu Serif",Georgia,serif; font-size:1.04em; line-height:1.8; margin:7px 0; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.source { font-size:.88em; color:var(--muted); margin:0 0 14px; }
+@page { size:A4; margin:17mm 18mm 17mm; @top-left { content:"Wstęp do programowania / Ćwiczenie 10"; font-family:"DejaVu Sans"; font-size:8pt; color:#506176; } @bottom-right { content:counter(page) " / " counter(pages); font-family:"DejaVu Sans"; font-size:8pt; color:#506176; } }
+@media print {
+ body { font-size:10.4pt; line-height:1.43; background:white; }
+ main { max-width:none; margin:0; padding:0; border:0; border-radius:0; }
+ h1 { font-size:22pt; margin:0 0 8pt; } h2 { font-size:16pt; margin:14pt 0 10pt; padding-bottom:5pt; } h3 { font-size:12pt; margin:0 0 6pt; } h4 { font-size:10.8pt; margin:10pt 0 5pt; }
+ p { margin:4pt 0 7pt; }
+ section.page + section.page { border:0; margin:0; padding:0; }
+ pre { font-size:8.7pt; line-height:1.29; margin:5pt 0 7pt; padding:6pt 9pt; border-radius:0; break-inside:avoid; }
+ pre.output { font-size:8.4pt; }
+ .callout { padding:8pt 10pt; margin:8pt 0 10pt; }
+ .task { margin:8pt 0 11pt; padding-bottom:6pt; }
+ .task p { margin:3pt 0 5pt; }
+ ul,ol { margin:3pt 0 6pt; padding-left:18pt; }
+ li { margin:2pt 0; }
+ .subtasks li { margin:4pt 0 5pt; break-inside:avoid; }
+ .example { margin:5pt 0 6pt; padding:5pt 8pt; }
+ .tip { margin:4pt 0 6pt; }
+ .group-start { break-before:page; }
+ h2,h3,h4 { break-after:avoid; }
+ .source { font-size:8.5pt; }
+ #zadania > h2 { margin:0 0 6pt; }
+ #zadania > .subtitle { display:none; }
+ #zadania > h3 { margin:0 0 6pt; }
+ .task { margin:6pt 0 8pt; padding-bottom:4pt; }
+ .task h3 { margin-bottom:4pt; }
+ .task p { margin:2pt 0 4pt; }
+ .subtasks li { margin:3pt 0 4pt; }
+}
+@media screen and (max-width:650px) {
+ main { padding:22px 18px; margin:0; border:0; border-radius:0; }
+ h1 { font-size:25px; } h2 { font-size:21px; }
+ .two-col { grid-template-columns:1fr; }
+ pre { padding:11px; font-size:.82em; }
+}
+</style>
+<style id="dracula-theme">pre { line-height: 125%; }
+td.linenos .normal { color: #f1fa8c; background-color: #44475a; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #f1fa8c; background-color: #44475a; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #50fa7b; background-color: #6272a4; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #50fa7b; background-color: #6272a4; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #44475a }
+.highlight { background: #282a36; color: #F8F8F2 }
+.highlight .c { color: #6272A4 } /* Comment */
+.highlight .err { color: #F8F8F2 } /* Error */
+.highlight .g { color: #F8F8F2 } /* Generic */
+.highlight .k { color: #FF79C6 } /* Keyword */
+.highlight .l { color: #F8F8F2 } /* Literal */
+.highlight .n { color: #F8F8F2 } /* Name */
+.highlight .o { color: #FF79C6 } /* Operator */
+.highlight .x { color: #F8F8F2 } /* Other */
+.highlight .p { color: #F8F8F2 } /* Punctuation */
+.highlight .ch { color: #6272A4 } /* Comment.Hashbang */
+.highlight .cm { color: #6272A4 } /* Comment.Multiline */
+.highlight .cp { color: #FF79C6 } /* Comment.Preproc */
+.highlight .cpf { color: #6272A4 } /* Comment.PreprocFile */
+.highlight .c1 { color: #6272A4 } /* Comment.Single */
+.highlight .cs { color: #6272A4 } /* Comment.Special */
+.highlight .gd { color: #8B080B } /* Generic.Deleted */
+.highlight .ge { color: #F8F8F2; text-decoration: underline } /* Generic.Emph */
+.highlight .ges { color: #F8F8F2; text-decoration: underline } /* Generic.EmphStrong */
+.highlight .gr { color: #F8F8F2 } /* Generic.Error */
+.highlight .gh { color: #F8F8F2; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #F8F8F2; font-weight: bold } /* Generic.Inserted */
+.highlight .go { color: #44475A } /* Generic.Output */
+.highlight .gp { color: #F8F8F2 } /* Generic.Prompt */
+.highlight .gs { color: #F8F8F2 } /* Generic.Strong */
+.highlight .gu { color: #F8F8F2; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #F8F8F2 } /* Generic.Traceback */
+.highlight .kc { color: #FF79C6 } /* Keyword.Constant */
+.highlight .kd { color: #8BE9FD; font-style: italic } /* Keyword.Declaration */
+.highlight .kn { color: #FF79C6 } /* Keyword.Namespace */
+.highlight .kp { color: #FF79C6 } /* Keyword.Pseudo */
+.highlight .kr { color: #FF79C6 } /* Keyword.Reserved */
+.highlight .kt { color: #8BE9FD } /* Keyword.Type */
+.highlight .ld { color: #F8F8F2 } /* Literal.Date */
+.highlight .m { color: #FFB86C } /* Literal.Number */
+.highlight .s { color: #BD93F9 } /* Literal.String */
+.highlight .na { color: #50FA7B } /* Name.Attribute */
+.highlight .nb { color: #8BE9FD; font-style: italic } /* Name.Builtin */
+.highlight .nc { color: #50FA7B } /* Name.Class */
+.highlight .no { color: #F8F8F2 } /* Name.Constant */
+.highlight .nd { color: #F8F8F2 } /* Name.Decorator */
+.highlight .ni { color: #F8F8F2 } /* Name.Entity */
+.highlight .ne { color: #F8F8F2 } /* Name.Exception */
+.highlight .nf { color: #50FA7B } /* Name.Function */
+.highlight .nl { color: #8BE9FD; font-style: italic } /* Name.Label */
+.highlight .nn { color: #F8F8F2 } /* Name.Namespace */
+.highlight .nx { color: #F8F8F2 } /* Name.Other */
+.highlight .py { color: #F8F8F2 } /* Name.Property */
+.highlight .nt { color: #FF79C6 } /* Name.Tag */
+.highlight .nv { color: #8BE9FD; font-style: italic } /* Name.Variable */
+.highlight .ow { color: #FF79C6 } /* Operator.Word */
+.highlight .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.highlight .w { color: #F8F8F2 } /* Text.Whitespace */
+.highlight .mb { color: #FFB86C } /* Literal.Number.Bin */
+.highlight .mf { color: #FFB86C } /* Literal.Number.Float */
+.highlight .mh { color: #FFB86C } /* Literal.Number.Hex */
+.highlight .mi { color: #FFB86C } /* Literal.Number.Integer */
+.highlight .mo { color: #FFB86C } /* Literal.Number.Oct */
+.highlight .sa { color: #BD93F9 } /* Literal.String.Affix */
+.highlight .sb { color: #BD93F9 } /* Literal.String.Backtick */
+.highlight .sc { color: #BD93F9 } /* Literal.String.Char */
+.highlight .dl { color: #BD93F9 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BD93F9 } /* Literal.String.Doc */
+.highlight .s2 { color: #BD93F9 } /* Literal.String.Double */
+.highlight .se { color: #BD93F9 } /* Literal.String.Escape */
+.highlight .sh { color: #BD93F9 } /* Literal.String.Heredoc */
+.highlight .si { color: #BD93F9 } /* Literal.String.Interpol */
+.highlight .sx { color: #BD93F9 } /* Literal.String.Other */
+.highlight .sr { color: #BD93F9 } /* Literal.String.Regex */
+.highlight .s1 { color: #BD93F9 } /* Literal.String.Single */
+.highlight .ss { color: #BD93F9 } /* Literal.String.Symbol */
+.highlight .bp { color: #F8F8F2; font-style: italic } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #50FA7B } /* Name.Function.Magic */
+.highlight .vc { color: #8BE9FD; font-style: italic } /* Name.Variable.Class */
+.highlight .vg { color: #8BE9FD; font-style: italic } /* Name.Variable.Global */
+.highlight .vi { color: #8BE9FD; font-style: italic } /* Name.Variable.Instance */
+.highlight .vm { color: #8BE9FD; font-style: italic } /* Name.Variable.Magic */
+.highlight .il { color: #FFB86C } /* Literal.Number.Integer.Long */
+/* Dracula-inspired code theme (PyCharm) */
+.highlight {
+  background: #282a36 !important;
+  color: #f8f8f2 !important;
+  border: 1px solid #44475a !important;
+  border-radius: 6px !important;
+  padding: 13px 16px !important;
+  margin: 10px 0 12px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12);
+  text-indent: 0 !important;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.highlight code {
+  display: block;
+  background: transparent !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+pre.output {
+  background: #21222c !important;
+  color: #f8f8f2 !important;
+  border: 1px dashed #6272a4 !important;
+  border-radius: 6px !important;
+  padding: 10px 15px !important;
+}
+code {
+  background: #44475a !important;
+  color: #f8f8f2 !important;
+  border-radius: 4px !important;
+  padding: 1px 4px !important;
+}
+.highlight code { padding: 0 !important; }
+a { color: #bd93f9; }
+.sentence-lines { line-height: 1.75; }
+.joint-plan { margin-top: 16px; }
+@media print {
+  .group-start {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  #zbiory {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  article.task {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  article.task h3 { break-after: avoid; page-break-after: avoid; }
+  .subtasks li { break-inside: avoid; page-break-inside: avoid; }
+  .callout, .joint-plan { break-inside: avoid; page-break-inside: avoid; }
+  .highlight, pre.output {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+<style id="dracula-light-code-theme">
+/* Jasny motyw składni inspirowany Dracula: białe tło i wyraźne kolory Pythona. */
+pre.highlight {
+  background: #ffffff !important;
+  color: #282a36 !important;
+  border: 1px solid #d9dce5 !important;
+  border-left: 3px solid #bd93f9 !important;
+  border-radius: 5px !important;
+  padding: 12px 15px !important;
+  margin: 10px 0 12px !important;
+  box-shadow: 0 1px 2px rgba(40,42,54,.06) !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+pre.highlight code {
+  display: block;
+  background: transparent !important;
+  color: #282a36 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+/* Domyślny tekst, zmienne, nawiasy i interpunkcja. */
+.highlight, .highlight .n, .highlight .nx, .highlight .w,
+.highlight .p, .highlight .pm, .highlight .x,
+.highlight .g, .highlight .l, .highlight .no,
+.highlight .nd, .highlight .ni, .highlight .ne,
+.highlight .nn, .highlight .py, .highlight .gp,
+.highlight .ld, .highlight .err {
+  color: #282a36 !important;
+}
+/* Słowa kluczowe i operatory. */
+.highlight .k, .highlight .kc, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .ow,
+.highlight .o, .highlight .cp, .highlight .nt {
+  color: #a626a4 !important;
+  font-weight: 600;
+}
+.highlight .kd, .highlight .kt {
+  color: #8b3fbf !important;
+  font-weight: 600;
+}
+/* Napisy. */
+.highlight .s, .highlight .sa, .highlight .sb,
+.highlight .sc, .highlight .dl, .highlight .sd,
+.highlight .s2, .highlight .se, .highlight .sh,
+.highlight .si, .highlight .sx, .highlight .sr,
+.highlight .s1, .highlight .ss, .highlight .cpf {
+  color: #16803c !important;
+}
+/* Liczby. */
+.highlight .m, .highlight .mb, .highlight .mf,
+.highlight .mh, .highlight .mi, .highlight .mo,
+.highlight .il {
+  color: #b35c00 !important;
+}
+/* Funkcje, klasy i funkcje wbudowane. */
+.highlight .nf, .highlight .fm, .highlight .nc {
+  color: #6f42c1 !important;
+  font-weight: 600;
+}
+.highlight .nb, .highlight .bp {
+  color: #087e8b !important;
+  font-weight: 600;
+}
+/* Komentarze. */
+.highlight .c, .highlight .ch, .highlight .cm,
+.highlight .c1, .highlight .cs {
+  color: #737987 !important;
+  font-style: italic;
+}
+/* Zmienne specjalne i nazwy atrybutów. */
+.highlight .nv, .highlight .vc, .highlight .vg,
+.highlight .vi, .highlight .vm, .highlight .na,
+.highlight .nl {
+  color: #005cc5 !important;
+}
+.highlight .hll { background: #f3efff !important; }
+.highlight .err { text-decoration: underline wavy #d73a49; }
+pre.output {
+  background: #fbfbfd !important;
+  color: #454a58 !important;
+  border: 1px dashed #c9cdd7 !important;
+  border-radius: 4px !important;
+  padding: 10px 14px !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+/* Kod w tekście pozostaje czytelny, ale nie ma ciemnych plakietek. */
+code {
+  background: #f3f0fa !important;
+  color: #6f42c1 !important;
+  border: 1px solid #e5def3;
+  border-radius: 3px !important;
+  padding: 1px 4px !important;
+}
+pre.highlight code { border: 0 !important; }
+a { color: #6f42c1; }
+@media print {
+  pre.highlight, pre.output {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+<style id="description-justification">
+/* Justowanie opisów z zachowaniem wyrównania krótkich elementów pomocniczych. */
+p:not(.subtitle):not(.tip) { text-align: justify; text-justify: inter-word; }
+.subtasks li { text-align: justify; text-justify: inter-word; }
+</style>
+<style>
+.diagram { margin:12px auto; max-width:560px; }
+.diagram img { display:block; width:100%; height:auto; }
+.diagram figcaption { color:var(--muted); font-size:.88em; margin-top:4px; }
+@media screen { section.page + #zadania { margin-top:12px; padding-top:0; } }
+@media print {
+ .diagram { break-inside:avoid; max-width:430px; }
+ .code-example { break-inside:avoid; }
+ .code-example.compact pre { padding-block:4pt !important; margin-block:4pt; }
+}
+</style>
+</head>
+<body><main><section class="page" id="wprowadzenie">
+<div class="kicker">Wstęp do programowania</div><h1>Ćwiczenie 10</h1>
+<p class="subtitle">Napisy, zbiory i podstawowe operacje</p>
+<h2 id="napisy">Napisy</h2>
+<ul>
+<li>Napis w Pythonie ma typ <code>str</code> i jest <strong>sekwencją znaków</strong>. Napis można indeksować tak samo jak listę, aby odczytać znak na wybranej pozycji. Napisy są <strong>niemutowalne</strong> (ang. <em>immutable</em>), więc po utworzeniu napisu jego znaków nie można zmienić przez przypisanie do indeksu.</li>
+<li>Połączenie dwóch napisów tworzy nowy napis. Można go przypisać do tej samej zmiennej, np. <code>imie = imie + "!"</code>. Zmienna wskazuje wtedy na nowy napis, a pierwotny napis pozostaje bez zmian. Poniżej kilka przykładów.</li>
+</ul>
+<h3>Indeksowanie, wycinki i łączenie</h3>
+<div class="code-example compact"><pre class="highlight"><code><span class="n">imie</span> <span class="o">=</span> <span class="s2">"Aleksandra"</span>
+<span class="n">nazwisko</span> <span class="o">=</span> <span class="s2">"Weiss"</span>
+
+<span class="c1"># Napis jest sekwencją znaków. Indeks 0 oznacza pierwszy znak.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">imie</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="c1"># indeks elementu możemy również określać jako pozycja od końca ciągu</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">imie</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></code></pre>
+<pre class="output">A
+a</pre></div>
+<div class="code-example compact"><pre class="highlight"><code><span class="c1"># imie[4:6] pobiera znaki o indeksach 4 i 5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">imie</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">imie</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">imie</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">])</span></code></pre>
+<pre class="output">lrsa</pre></div>
+<div class="code-example compact"><pre class="highlight"><code><span class="c1"># inny sposób złączania ciągów</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">imie</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">nazwisko</span><span class="p">)</span></code></pre>
+<pre class="output">Aleksandra Weiss</pre></div>
+<h3>Niemutowalność napisów</h3>
+<p>Przypisanie nowego znaku do pozycji <code>0</code> w napisie <code>nazwisko</code> powoduje błąd <code>TypeError</code>.</p>
+<div class="code-example compact"><pre class="highlight"><code><span class="c1"># Próba zmiany znaku pod indeksem 0 powoduje błąd TypeError.</span>
+<span class="n">nazwisko</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"P"</span></code></pre>
+<pre class="output">TypeError: &#x27;str&#x27; object does not support item assignment</pre></div>
+<h3>Metody napisów i długość napisu</h3>
+<p>Ciąg tekstowy jest <strong>obiektem</strong>. Zawiera zdefiniowane dla tego typu metody, m.in.:</p>
+<ul>
+<li><code>lower()</code> zwraca napis z literami zamienionymi na małe.</li>
+<li><code>upper()</code> zwraca napis z literami zamienionymi na wielkie.</li>
+<li><code>replace(stary, nowy[, ile])</code> zwraca napis, w którym fragment <code>stary</code> zastąpiono fragmentem <code>nowy</code>. Argument <code>ile</code> określa maksymalną liczbę zamian od początku napisu. Po pominięciu tego argumentu metoda zastępuje wszystkie wystąpienia.</li>
+</ul>
+<div class="code-example compact"><p>W pierwszym wywołaniu <code>replace()</code> zamienia oba wystąpienia litery <code>a</code>. W drugim trzeci argument ogranicza zamianę do pierwszego wystąpienia.</p>
+<pre class="highlight"><code><span class="n">tekst</span> <span class="o">=</span> <span class="s2">"banan"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tekst</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tekst</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span></code></pre>
+<pre class="output">bonon
+bonan</pre></div>
+<div class="code-example compact"><p>Metoda <code>count()</code> zlicza wystąpienia podanego fragmentu. W przykładzie najpierw zamieniamy litery na małe, a potem zliczamy wystąpienia litery <code>a</code>.</p>
+<pre class="highlight"><code><span class="c1"># Zliczamy wszystkie wystąpienia litery a po zamianie liter na małe.</span>
+<span class="n">counter</span> <span class="o">=</span> <span class="n">imie</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">counter</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"a"</span><span class="p">))</span></code></pre>
+<pre class="output">3</pre></div>
+<p>Funkcja <code>len()</code> zwraca długość napisu.</p>
+<div class="code-example compact"><pre class="highlight"><code><span class="c1"># aby zwrócić długość ciągu tekstowego należy posłużyć się wbudowaną funkcją len()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nazwisko</span><span class="p">))</span></code></pre>
+<pre class="output">5</pre></div>
+<h2 id="zbiory-teoria">Zbiory</h2>
+<ul>
+<li>Zbiór jest <strong>nieuporządkowaną</strong> kolekcją elementów - nie ma pozycji ani indeksów.</li>
+<li>Zbiór <strong>nie</strong> zawiera duplikatów.</li>
+<li>Zbiór może zawierać wartości różnego typu, o ile są haszowalne, np. liczby i napisy.</li>
+</ul>
+<h3>Tworzenie zbiorów</h3>
+<p>Aby stworzyć zbiór, można skorzystać z dwóch zapisów.</p>
+<ul>
+<li>Między nawiasami klamrowymi <code>{ }</code> umieścić wartości oddzielone przecinkiem.</li>
+<li>Użyć funkcji <code>set()</code> z argumentem będącym obiektem iterowalnym, np. listą.</li>
+</ul>
+<p><strong>Przykłady zbiorów:</strong></p>
+<div class="code-example"><pre class="highlight"><code><span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">100</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">6</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">set1</span><span class="p">))</span></code></pre>
+<pre class="output">{34, 100, 4, 6}
+&lt;class &#x27;set&#x27;&gt;</pre></div>
+<div class="code-example"><pre class="highlight"><code><span class="n">set2</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set2</span><span class="p">)</span>
+<span class="n">set3</span> <span class="o">=</span> <span class="p">{</span><span class="mf">5.4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'test'</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set3</span><span class="p">)</span></code></pre>
+<pre class="output">{2, 3}
+{&#x27;test&#x27;, 3, 5.4}</pre></div>
+<div class="code-example"><pre class="highlight"><code><span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">}</span>
+<span class="n">set2</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>  <span class="c1"># argument będący obiektem iterowalnym, np. listą</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set2</span><span class="p">)</span></code></pre>
+<pre class="output">{1, 2, 3}
+{1, 2, 3}</pre></div>
+<p>Aby stworzyć zbiór <strong>pusty</strong>, należy użyć funkcji <code>set()</code> bez argumentów.</p>
+<div class="code-example"><pre class="highlight"><code><span class="n">new_var2</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">new_var2</span><span class="p">))</span></code></pre>
+<pre class="output">&lt;class &#x27;set&#x27;&gt;</pre></div>
+<h3>Sprawdzanie przynależności</h3>
+<p>Operator <code>in</code> sprawdza, czy dany element należy do zbioru. W poniższym przykładzie <code>set2</code> zawiera liczby <code>1</code>, <code>2</code> i <code>3</code>.</p>
+<div class="code-example"><pre class="highlight"><code><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="ow">in</span> <span class="n">set2</span><span class="p">)</span></code></pre>
+<pre class="output">True</pre></div>
+<h3 id="operacje-zbiorow">Operacje na zbiorach</h3>
+<p>Zbiory umożliwiają wykonywanie podstawowych operacji, takich jak różnica (<code>-</code>), suma (<code>|</code>), iloczyn, czyli część wspólna (<code>&amp;</code>), oraz różnica symetryczna (<code>^</code>). Kolejność elementów w wypisanym zbiorze może się różnić od pokazanej w przykładzie.</p>
+<div class="code-example"><pre class="highlight"><code><span class="n">a</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"abracadabra"</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"alacazam"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a ="</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"b ="</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a - b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="c1"># różnica zbiorów</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a | b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">)</span> <span class="c1"># suma zbiorów</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a &amp; b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span> <span class="c1"># iloczyn zbiorów</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a ^ b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">^</span> <span class="n">b</span><span class="p">)</span> <span class="c1"># różnica symetryczna</span></code></pre>
+<pre class="output">a = {&#x27;r&#x27;, &#x27;b&#x27;, &#x27;d&#x27;, &#x27;a&#x27;, &#x27;c&#x27;}
+b = {&#x27;l&#x27;, &#x27;z&#x27;, &#x27;a&#x27;, &#x27;c&#x27;, &#x27;m&#x27;}
+a - b = {&#x27;r&#x27;, &#x27;d&#x27;, &#x27;b&#x27;}
+a | b = {&#x27;r&#x27;, &#x27;l&#x27;, &#x27;b&#x27;, &#x27;d&#x27;, &#x27;z&#x27;, &#x27;a&#x27;, &#x27;c&#x27;, &#x27;m&#x27;}
+a &amp; b = {&#x27;a&#x27;, &#x27;c&#x27;}
+a ^ b = {&#x27;r&#x27;, &#x27;z&#x27;, &#x27;d&#x27;, &#x27;m&#x27;, &#x27;l&#x27;, &#x27;b&#x27;}</pre></div>
+<div class="code-example"><p>Te same operacje można wykonać za pomocą metod zbioru. Poniżej używamy tych samych zbiorów <code>a</code> i <code>b</code>.</p>
+<pre class="highlight"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Suma:"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Różnica:"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Iloczyn:"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Różnica symetryczna:"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">symmetric_difference</span><span class="p">(</span><span class="n">b</span><span class="p">))</span></code></pre>
+<pre class="output">Suma: {&#x27;r&#x27;, &#x27;l&#x27;, &#x27;b&#x27;, &#x27;d&#x27;, &#x27;z&#x27;, &#x27;a&#x27;, &#x27;c&#x27;, &#x27;m&#x27;}
+Różnica: {&#x27;r&#x27;, &#x27;d&#x27;, &#x27;b&#x27;}
+Iloczyn: {&#x27;a&#x27;, &#x27;c&#x27;}
+Różnica symetryczna: {&#x27;r&#x27;, &#x27;z&#x27;, &#x27;d&#x27;, &#x27;m&#x27;, &#x27;l&#x27;, &#x27;b&#x27;}</pre></div>
+<figure class="diagram"><img src="data:image/png;base64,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" alt="Diagramy Venna w kolejności od lewej do prawej i od góry do dołu. Suma, różnica, iloczyn i różnica symetryczna."><figcaption>Na niebiesko oznaczono elementy należące do wyniku danej operacji.</figcaption></figure>
+</section><section class="page" id="zadania"><h2>ZADANIA</h2><p class="subtitle">Zadania z programowania w języku Python — napisy i zbiory</p><h3>Napisy</h3>
+<article class="task"><h3>1. Usuwanie pierwszego wystąpienia</h3><p>Napisz funkcję <code>remove(napis, usuwany)</code>, która zwraca napis powstały po usunięciu pierwszego wystąpienia fragmentu <code>usuwany</code> z napisu <code>napis</code>. Przykładowo <code>remove("abrakadabra", "ab")</code> zwraca <code>"rakadabra"</code>. Przetestuj funkcję w <code>main()</code>.</p></article>
+<article class="task"><h3>2. Usuwanie wszystkich wystąpień</h3><p>Napisz funkcję <code>remove_all(napis, usuwany)</code>, która zwraca napis powstały po usunięciu wszystkich wystąpień fragmentu <code>usuwany</code> z napisu <code>napis</code>. Przykładowo <code>remove_all("abrakadabra", "ab")</code> zwraca <code>"rakadra"</code>. Przetestuj funkcję w <code>main()</code>.</p>
+<p>Rozwiąż zadanie za pomocą pętli i wycinków napisu. Porównuj fragmenty od kolejnych pozycji. Gdy znajdziesz dopasowanie, przejdź za ten fragment. Nie używaj metod <code>find()</code> ani <code>replace()</code>.</p></article>
+<article class="task"><h3>3. Odwracanie napisu</h3><p>Napisz funkcję <code>reverse(napis)</code>, która zwraca napis z odwróconą kolejnością znaków. Przykładowo <code>reverse("hello")</code> zwraca <code>"olleh"</code>. Przetestuj funkcję w <code>main()</code>.</p></article>
+<article class="task"><h3>4. Palindrom</h3><p>Napisz funkcję <code>palindrom(napis)</code>, która zwraca <code>True</code>, jeśli <code>napis</code> jest palindromem, a w przeciwnym przypadku zwraca <code>False</code>. Przykładowo <code>palindrom("kajak")</code> zwraca <code>True</code>. Możesz skorzystać z funkcji z poprzedniego zadania. Przetestuj funkcję w <code>main()</code>.</p></article>
+<article class="task"><h3>5. Napis i jego odbicie</h3><p>Napisz funkcję <code>mirror(napis)</code>, która zwraca napis powstały przez połączenie argumentu z jego odwróceniem. Przykładowo <code>mirror("linka")</code> zwraca <code>"linkaaknil"</code>. Przetestuj funkcję w <code>main()</code>.</p></article>
+<h3>Zbiory</h3>
+<article class="task"><h3>1. Operacje na trzech zbiorach</h3><p>Dane są trzy zbiory <code>set1</code>, <code>set2</code> i <code>set3</code>. Napisz instrukcje, które utworzą:</p>
+<ol class="subtasks">
+<li>zbiór elementów należących do dokładnie jednego z dwóch zbiorów <code>set1</code> i <code>set2</code>,</li>
+<li>zbiór elementów należących do dokładnie jednego z trzech zbiorów <code>set1</code>, <code>set2</code> i <code>set3</code>,</li>
+<li>zbiór elementów należących do dokładnie dwóch z trzech zbiorów <code>set1</code>, <code>set2</code> i <code>set3</code>,</li>
+<li>zbiór liczb całkowitych od <code>1</code> do <code>25</code> włącznie, które nie należą do <code>set1</code>,</li>
+<li>zbiór liczb całkowitych od <code>1</code> do <code>25</code> włącznie, które nie należą do co najmniej jednego ze zbiorów <code>set1</code>, <code>set2</code> i <code>set3</code>.</li>
+</ol></article>
+</section></main></body></html>
